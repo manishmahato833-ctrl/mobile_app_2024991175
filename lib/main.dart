@@ -3,9 +3,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models/meal.dart';
 import 'services/meal_api.dart';
 
-const brand = Color(0xFFB94B32);
-const cream = Color(0xFFFFF9F2);
-const ink = Color(0xFF28231F);
+const brand = Color(0xFFD6A84F);
+const background = Color(0xFF0B0B0D);
+const surface = Color(0xFF19191D);
+const ink = Color(0xFFF5F1E8);
+const muted = Color(0xFFA6A19A);
+const outline = Color(0xFF303036);
 
 void main() => runApp(const RecipeApp());
 
@@ -13,13 +16,29 @@ class RecipeApp extends StatelessWidget {
   const RecipeApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: "Manish's Recipe App",
+    title: 'NoirBite',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: brand),
-      scaffoldBackgroundColor: cream,
-      appBarTheme: const AppBarTheme(backgroundColor: cream, foregroundColor: ink),
+      brightness: Brightness.dark,
+      colorScheme: ColorScheme.fromSeed(seedColor: brand, brightness: Brightness.dark, surface: surface),
+      scaffoldBackgroundColor: background,
+      appBarTheme: const AppBarTheme(backgroundColor: background, foregroundColor: ink),
+      navigationBarTheme: const NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: Color(0xFF393020),
+        labelTextStyle: WidgetStatePropertyAll(TextStyle(color: ink)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: surface,
+        hintStyle: const TextStyle(color: muted),
+        prefixIconColor: muted,
+        suffixIconColor: brand,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: brand),
+      snackBarTheme: const SnackBarThemeData(backgroundColor: surface, contentTextStyle: TextStyle(color: ink)),
     ),
     home: const AppShell(),
   );
@@ -137,7 +156,7 @@ class _HomePageState extends State<HomePage> {
             borderRadius: BorderRadius.circular(20),
             child: Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), gradient: const LinearGradient(colors: [brand, Color(0xFFE17B4D)])),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), gradient: const LinearGradient(colors: [Color(0xFF8E6420), Color(0xFFD6A84F)])),
               child: const Row(children: [
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('NEED AN IDEA?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
@@ -153,7 +172,7 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 27),
           const Text('Explore categories', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: ink)),
           const SizedBox(height: 5),
-          const Text('Find something delicious to make'),
+          const Text('Find something delicious to make', style: TextStyle(color: muted)),
           const SizedBox(height: 15),
           FutureBuilder<List<Map<String, dynamic>>>(
             future: future,
@@ -175,11 +194,11 @@ class _HomePageState extends State<HomePage> {
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CategoryPage(category: name, api: widget.api, onMeal: widget.onMeal))),
                     child: Container(
                       padding: const EdgeInsets.all(9),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFF0E8DF))),
+                      decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: outline)),
                       child: Column(children: [
                         Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.network(item['strCategoryThumb'].toString(), width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.restaurant, size: 40, color: brand)))),
                         const SizedBox(height: 7),
-                        Text(name, style: const TextStyle(fontWeight: FontWeight.w800)),
+                        Text(name, style: const TextStyle(fontWeight: FontWeight.w800, color: ink)),
                       ]),
                     ),
                   );
@@ -252,7 +271,7 @@ class _SearchPageState extends State<SearchPage> {
     const Padding(padding: EdgeInsets.fromLTRB(20, 22, 20, 12), child: Align(alignment: Alignment.centerLeft, child: Text('Find your next meal', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900, color: ink)))),
     Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: TextField(
       controller: controller, textInputAction: TextInputAction.search, onSubmitted: (_) => search(),
-      decoration: InputDecoration(hintText: 'Search recipes...', prefixIcon: const Icon(Icons.search), suffixIcon: IconButton(icon: const Icon(Icons.arrow_forward), onPressed: search), filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none)),
+      decoration: InputDecoration(hintText: 'Search recipes...', prefixIcon: const Icon(Icons.search), suffixIcon: IconButton(icon: const Icon(Icons.arrow_forward), onPressed: search)),
     )),
     const SizedBox(height: 10),
     Expanded(child: loading ? const Center(child: CircularProgressIndicator()) : error != null ? Center(child: Text(error!)) : results.isEmpty ? const Center(child: Text('Search for a dish, like pasta or chicken.')) : MealGrid(meals: results, onMeal: widget.onMeal)),
@@ -276,7 +295,7 @@ class FavoritesPage extends StatelessWidget {
         itemBuilder: (context, i) => ListTile(
           leading: ClipRRect(borderRadius: BorderRadius.circular(9), child: Image.network(meals[i].imageUrl, width: 60, height: 60, fit: BoxFit.cover)),
           title: Text(meals[i].name, style: const TextStyle(fontWeight: FontWeight.bold)),
-          subtitle: Text(meals[i].area),
+          subtitle: Text(meals[i].area, style: const TextStyle(color: muted)),
           trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => onRemove(meals[i])),
           onTap: () => onMeal(meals[i]),
         ),
@@ -298,10 +317,10 @@ class MealGrid extends StatelessWidget {
       itemBuilder: (context, i) => InkWell(
         onTap: () => onMeal(meals[i]), borderRadius: BorderRadius.circular(16),
         child: Container(
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFF0E8DF))),
+          decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: outline)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(16)), child: Image.network(meals[i].imageUrl, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.restaurant, color: brand)))),
-            Padding(padding: const EdgeInsets.all(10), child: Text(meals[i].name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800))),
+            Padding(padding: const EdgeInsets.all(10), child: Text(meals[i].name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, color: ink))),
           ]),
         ),
       ),
@@ -346,7 +365,7 @@ class _DetailPageState extends State<DetailPage> {
             const SizedBox(height: 9),
             Text(meal.instructions, style: const TextStyle(fontSize: 15, height: 1.6)),
             const SizedBox(height: 25),
-            const Text('Manish Mahato · 2024991175', style: TextStyle(color: Colors.black45, fontSize: 12)),
+            const Text('Manish Mahato · 2024991175', style: TextStyle(color: muted, fontSize: 12)),
           ]))),
         ]),
       );
