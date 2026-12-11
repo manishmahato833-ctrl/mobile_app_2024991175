@@ -1,0 +1,17 @@
+*.class
+*.log
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+/ios/Pods/
+/ios/.symlinks/
+/android/.gradle/
+/android/local.properties
