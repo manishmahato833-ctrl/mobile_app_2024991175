@@ -7,7 +7,8 @@ NoirBite is a Flutter recipe discovery app with a black background and warm gold
 **Course:** Mobile App Design
 
 ## Features
-- Browse recipe categories and meals from TheMealDB
+- Browse recipe categories and non-Korean meals from TheMealDB
+- Exclude Korean cuisine from category results, search, recipe details, saved favorites, and random recipes
 - Search recipes by name
 - View recipe photos, category, cuisine/area, ingredients, measurements, and instructions
 - Save and remove favorite recipes; favorites are stored locally
