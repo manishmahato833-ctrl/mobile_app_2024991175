@@ -1,5 +1,5 @@
-name: manish_recipe_app
-description: A Flutter recipe discovery app by Manish Mahato.
+name: noirbite_app
+description: NoirBite - a dark, modern recipe discovery app by Manish Mahato.
 publish_to: 'none'
 version: 1.0.0+1
 environment:
